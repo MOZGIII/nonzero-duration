@@ -2,7 +2,14 @@
 name = "nonzero-duration"
 version = "0.1.0"
 edition = "2024"
-publish = false
+rust-version = "1.85"
+description = "A duration that is never zero."
+license = "MIT"
+repository = "https://github.com/MOZGIII/nonzero-duration"
+readme = "README.md"
+keywords = ["duration", "nonzero", "non-zero", "time", "newtype"]
+categories = ["date-and-time", "no-std", "rust-patterns"]
+include = ["/src", "/README.md", "/LICENSE"]
 
 [package.metadata.docs.rs]
 all-features = true
