@@ -1,14 +1,33 @@
-[workspace]
-resolver = "3"
-members = ["crates/*"]
+[package]
+name = "nonzero-duration"
+version = "0.1.0"
+edition = "2024"
+publish = false
 
-[workspace.dependencies]
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
 
-[workspace.lints.rust]
+[features]
+arbitrary = ["dep:arbitrary"]
+schemars = ["dep:schemars", "dep:serde_json"]
+serde = ["dep:serde"]
+
+[dependencies]
+arbitrary = { version = "1", default-features = false, optional = true }
+schemars = { version = "1", default-features = false, optional = true }
+serde = { version = "1", default-features = false, features = ["derive"], optional = true }
+serde_json = { version = "1", default-features = false, features = ["alloc"], optional = true }
+thiserror = { version = "2", default-features = false }
+
+[dev-dependencies]
+serde_json = { version = "1", default-features = false, features = ["std"] }
+
+[lints.rust]
 unsafe_code = "deny"
 missing_docs = "warn"
 
-[workspace.lints.clippy]
+[lints.clippy]
 all = { level = "warn", priority = -1 }
 cargo = { level = "warn", priority = -1 }
 missing_docs_in_private_items = "warn"

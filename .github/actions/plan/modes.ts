@@ -18,19 +18,19 @@ export const code = {
   clippy: {
     name: "cargo clippy",
     cargoCommand: "clippy",
-    cargoArgs: "--locked --workspace --all-targets",
+    cargoArgs: "--locked --all-targets --all-features",
     cargoCacheKey: "check",
   },
   test: {
     name: "cargo test",
     cargoCommand: "test",
-    cargoArgs: "--locked --workspace",
+    cargoArgs: "--locked --all-features",
     cargoCacheKey: "build",
   },
   build: {
     name: "cargo build",
     cargoCommand: "build",
-    cargoArgs: "--locked --workspace",
+    cargoArgs: "--locked",
     cargoCacheKey: "build",
     cargoCacheRestoreOnly: true, // `test` adds the dev-dependencies
   },
@@ -43,7 +43,7 @@ export const code = {
   docs: {
     name: "cargo doc",
     cargoCommand: "doc",
-    cargoArgs: "--locked --workspace --document-private-items --no-deps",
+    cargoArgs: "--locked --all-features --document-private-items --no-deps",
     platformIndependent: true,
     cargoCacheKey: "check",
     cargoCacheRestoreOnly: true, // `clippy --all-targets` adds the dev-dependencies
