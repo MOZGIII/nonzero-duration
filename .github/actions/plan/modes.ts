@@ -49,12 +49,3 @@ export const code = {
     cargoCacheRestoreOnly: true, // `clippy --all-targets` adds the dev-dependencies
   },
 } satisfies Modes;
-
-export const build = {
-  build: {
-    name: "cargo build",
-    cargoCommand: "build",
-    cargoArgs: "--locked --workspace --release",
-    cargoCacheKey: "release-build",
-  },
-} satisfies Modes;

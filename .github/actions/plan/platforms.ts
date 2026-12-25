@@ -12,7 +12,6 @@ export type Platform = {
   essential: boolean;
   env: Record<string, string>;
   cacheKey: string;
-  artifactMarker: string | null;
   isBroken: boolean;
 };
 
@@ -31,7 +30,6 @@ export const all = {
     essential: true,
     env: {},
     cacheKey: "ubuntu2604-amd64",
-    artifactMarker: "amd64-ubuntu2604",
     isBroken: false,
   },
   ubuntu2604_aarch64: {
@@ -41,7 +39,6 @@ export const all = {
     essential: false,
     env: {},
     cacheKey: "ubuntu2604-aarch64",
-    artifactMarker: "aarch64-ubuntu2604",
     isBroken: false,
   },
   windows_amd64: {
@@ -51,7 +48,6 @@ export const all = {
     essential: false,
     env: {},
     cacheKey: "windows-amd64",
-    artifactMarker: "amd64",
     isBroken: true,
   },
   macos26_amd64: {
@@ -61,7 +57,6 @@ export const all = {
     essential: false,
     env: {},
     cacheKey: "macos26-amd64",
-    artifactMarker: "amd64",
     isBroken: true, // needs payment, because it's a `-large` runner
   },
   macos26_aarch64: {
@@ -71,7 +66,6 @@ export const all = {
     essential: false,
     env: {},
     cacheKey: "macos26-aarch64",
-    artifactMarker: "aarch64",
     isBroken: false,
   },
 } satisfies Platforms;

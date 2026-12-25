@@ -29,10 +29,3 @@ jobs:
     secrets: inherit
     permissions:
       contents: read
-
-  docker:
-    uses: ./.github/workflows/_docker.yml
-    secrets: inherit
-    permissions:
-      contents: read
-      packages: write
